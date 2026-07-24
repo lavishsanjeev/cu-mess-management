@@ -1,2 +1,0 @@
-# cu-mess-management
-dd

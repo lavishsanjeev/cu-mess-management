@@ -1,0 +1,65 @@
+  html { scroll-behavior: smooth; }
+  body { background:#FBF9F5; }
+
+  ::selection { background:#C9A227; color:#4A0620; }
+
+  /* ---- reveal on scroll ---- */
+  .reveal { opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.show { opacity:1; transform: translateY(0); }
+
+  /* ---- hero blob ---- */
+  .blob {
+    background: radial-gradient(circle at 30% 30%, #C9A227 0%, #7A0C2E 55%, #4A0620 100%);
+    filter: blur(60px);
+    opacity: 0.35;
+    animation: blobmove 12s ease-in-out infinite;
+  }
+  @keyframes blobmove {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(30px,-20px) scale(1.08); }
+  }
+
+  /* ---- thali / plate signature ---- */
+  .plate-ring { stroke-dasharray: 6 8; animation: spin 18s linear infinite; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .steam { animation: steam 3.5s ease-in-out infinite; transform-origin: bottom; }
+  .steam:nth-child(2){ animation-delay: .5s; }
+  .steam:nth-child(3){ animation-delay: 1s; }
+  @keyframes steam {
+    0% { transform: translateY(0) scaleY(1); opacity:.55; }
+    50% { transform: translateY(-10px) scaleY(1.15); opacity:.9; }
+    100% { transform: translateY(-20px) scaleY(1); opacity:0; }
+  }
+
+  /* ---- gold underline accent ---- */
+  .accent-line { background: linear-gradient(90deg,#C9A227,#7A0C2E); }
+
+  /* ---- card hover ---- */
+  .lift { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -12px rgba(74,6,32,.25); border-color:#C9A227; }
+
+  /* ---- workflow ---- */
+  .flow-dot {
+    animation: flowmove 3s linear infinite;
+  }
+  @keyframes flowmove {
+    0% { offset-distance: 0%; opacity:0; }
+    10% { opacity:1; }
+    90% { opacity:1; }
+    100% { offset-distance: 100%; opacity:0; }
+  }
+  .flow-path { offset-path: path("M 0 0 L 100 0"); }
+
+  /* nav dot active */
+  .navdot { transition: background .3s ease, transform .3s ease; }
+  .navdot.active { background:#C9A227; transform: scale(1.4); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background:#FBF9F5; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(#7A0C2E,#C9A227); border-radius:6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .plate-ring, .steam, .flow-dot { animation: none !important; }
+    .reveal { transition: none; }
+  }
